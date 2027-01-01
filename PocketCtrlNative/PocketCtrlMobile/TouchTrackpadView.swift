@@ -122,13 +122,16 @@ struct RemoteGestureLayer: UIViewRepresentable {
 
             let primaryClick = UITapGestureRecognizer(target: context.coordinator, action: #selector(Coordinator.handlePrimaryPointerClick(_:)))
             primaryClick.numberOfTapsRequired = 1
-            primaryClick.numberOfTouchesRequired = 0
+            // UIKit delivers hardware clicks as one indirect pointer touch.
+            primaryClick.numberOfTouchesRequired = 1
+            primaryClick.allowedTouchTypes = [NSNumber(value: UITouch.TouchType.indirectPointer.rawValue)]
             primaryClick.buttonMaskRequired = .primary
             primaryClick.cancelsTouchesInView = false
 
             let secondaryClick = UITapGestureRecognizer(target: context.coordinator, action: #selector(Coordinator.handleSecondaryPointerClick(_:)))
             secondaryClick.numberOfTapsRequired = 1
-            secondaryClick.numberOfTouchesRequired = 0
+            secondaryClick.numberOfTouchesRequired = 1
+            secondaryClick.allowedTouchTypes = [NSNumber(value: UITouch.TouchType.indirectPointer.rawValue)]
             secondaryClick.buttonMaskRequired = .secondary
             secondaryClick.cancelsTouchesInView = false
 
